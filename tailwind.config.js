@@ -21,7 +21,9 @@ module.exports = {
                 '-apple-system',
                 'BlinkMacSystemFont',
             ],
-            primary: "var(--font-main)"
+            primary: "var(--font-main)",
+            // إضافة خط وارقة
+            tajawal: ['Tajawal', 'sans-serif'],
         },
         extend    : {
             transitionTimingFunction: {
@@ -31,10 +33,20 @@ module.exports = {
                 'auto-fill'  : 'repeat(auto-fill, 290px)',
             },
             colors             : {
+                // الألوان الافتراضية لسلة
                 'dark'         : '#1D1F1F',
                 'darker'       : '#0E0F0F',
                 'danger'       : '#AE0A0A',
-                'primary-dark' : 'var(--color-primary-dark)'
+                'primary-dark' : 'var(--color-primary-dark)',
+                
+                // ألوان هوية "وارقة" المضافة
+                'wq-olive': '#6B6F3A',
+                'wq-olive-deep': '#565a2d',
+                'wq-maroon': '#5A1E2C',
+                'wq-gold': '#C5A15A',
+                'wq-ivory': '#F3F0E7',
+                'wq-sand': '#D8D0C4',
+                'wq-ink': '#3a2228',
             },
             spacing: {
               '3.75': '15px',
