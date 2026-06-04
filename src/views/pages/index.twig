@@ -1,14 +1,68 @@
 {#
-| Variable         | Type       | Description                                                         |
-|------------------|------------|---------------------------------------------------------------------|
-| page             | object     |                                                                     |
-| page.title       | string     | *could be html                                                      |
-| page.slug        | string     | ex: "cat.show"                                                      |
+| Variable   | Type   | Description                                     |
+|------------|--------|-------------------------------------------------|
+| page       | object |                                                 |
+| page.title | string | *could be html                                  |
+| page.slug  | string | ex: "cat.show"                                  |
 #}
 {% extends "layouts.master" %}
+
 {% block content %}
-    {% component home %}
+  <main class="wq-main-container">
+    
+    {# --- 1. قسم الهيرو الخاص بـ وارقة (سيظهر في أعلى الصفحة) --- #}
+    <section class="wq-sec wq-hero">
+      <div class="wq-tex"></div>
+      <div class="wq-hero-in">
+        <div>
+          <span class="wq-eyebrow">{{ trans('pages.home.fresh_roast')|default('تحميص طازج · يصلك خلال أيام') }}</span>
+          <h1>قهوةٌ تُحمَّص<br><span class="wq-hl">لأجلك أنت</span></h1>
+          <p>١٨ محصولاً مختصاً مُنتقى من ٦ دول، نُحمّصه عند طلبك — مع تاريخ التحميص على كل كيس.</p>
+          <div class="wq-hero-cta">
+            <a class="wq-btn wq-btn-gold" href="#products">تسوّق المحاصيل</a>
+            <a class="wq-btn wq-btn-ghost" href="#wq-sub">اكتشف الاشتراك</a>
+          </div>
+          <a class="wq-b2b" href="#wq-wholesale">صاحب مقهى أو مشروع؟ تسوّق بأسعار الجملة &larr;</a>
+        </div>
+      </div>
+    </section>
+
+    {# --- 2. محتوى سلة الأساسي (يحافظ على المنتجات وأزرار السلة كما هي) --- #}
+    <div id="products">
+        {% component 'home' %}
+    </div>
+
+    {# --- 3. أقسام وارقة السفلية (ستظهر أسفل المنتجات) --- #}
+    <section class="wq-sec container mx-auto px-4 mt-8">
+      <div class="wq-fe">
+        <span class="wq-pill">إصدار محدود</span>
+        <h2>النسخة الأولى من وارقة</h2>
+        <p>تصاميم أكياسنا الأولى — فصلٌ من بداية القصة، بكميات محدودة.</p>
+        <a class="wq-btn wq-btn-gold" href="/category/first-edition">تسوّق النسخة الأولى</a>
+      </div>
+    </section>
+
+    <section class="wq-sec wq-wholesale" id="wq-wholesale">
+      <div class="wq-wh-in container mx-auto">
+        <div class="wq-wh-copy">
+          <span class="wq-eyebrow">للمقاهي والأعمال</span>
+          <h2>تسوّق بأسعار الجملة</h2>
+          <p>أسعار خاصة للكميات مع خصومات تصل إلى ١٢٪ كلما زادت الكمية.</p>
+          <div class="wq-wh-cta">
+            <a class="wq-btn wq-btn-gold" href="https://www.wareqahub.com/beans">تواصل لمبيعات الجملة</a>
+          </div>
+        </div>
+        <div class="wq-wh-tiers">
+          <div class="wq-tier"><b>١٠–٣٩ كجم</b><span>السعر الأساسي</span></div>
+          <div class="wq-tier"><b>٤٠–٧٥ كجم</b><span>خصم ٥٪</span></div>
+          <div class="wq-tier is-hot"><b>٧٦ كجم فأكثر</b><span>خصم ١٢٪ ★</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 {% endblock %}
+
 {% block scripts %}
     <script defer src="{{ 'home.js' | asset }}"></script>
 {% endblock %}
